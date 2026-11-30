@@ -4525,6 +4525,9 @@ function buildCastSelector(grid, kind, category, characters) {
   const part = name=>grid.querySelector(".cs-"+name);
   const number = n=>String(n+1).padStart(3,"0");
   const portrait = c=>c.images?.find(Boolean) || c.outfits?.find(o=>o?.image)?.image || c.icon || "";
+const portraitOutfit = c=>{ const src=portrait(c); return src ? (c.outfits?.find(o=>o?.image===src) || null) : null; };
+const displayOf = c=>{ const bySrc=portraitOutfit(c); if(bySrc&&bySrc.display) return bySrc.display; const any=(c.outfits||[]).find(o=>o&&o.display); return any?any.display:null; };
+const xformOf = t=>{ if(!t) return ""; const sc=parseFloat(t.scale), x=parseFloat(t.x), y=parseFloat(t.y); if(!isFinite(sc)&&!isFinite(x)&&!isFinite(y)) return ""; return "translate("+(isFinite(x)?x:0)+"% "+(isFinite(y)?y:0)+"%) scale("+(isFinite(sc)?sc:1)+")"; };
   function initials(c){return String(c.listSub || c.name || "?").trim().split(/\s+/).slice(0,2).map(word=>Array.from(word)[0]).join("").toUpperCase();}
   function visual(c,thumb){
     const src=thumb ? c.icon || portrait(c) : portrait(c);
@@ -4553,6 +4556,8 @@ function buildCastSelector(grid, kind, category, characters) {
     part("bio").textContent=c.text || c.sub || "";part("bio").hidden=!part("bio").textContent;
     part("file").textContent="CHARACTER FILE "+number(pos)+" / "+number(entries.length-1);
     badge.textContent="FILE "+number(pos);art.replaceChildren(visual(c,false),badge);
+const artImg=art.querySelector("img"), artXf=xformOf(displayOf(c));
+if(artImg&&artXf)artImg.style.transform=artXf;
     const accent=c.themeColor && CSS.supports("color",c.themeColor)?c.themeColor:"#db1932";
     stage.style.setProperty("--ink",accent);
     const cards=rail.querySelectorAll(".cs-card"), count=Math.min(entries.length,4);
@@ -4592,7 +4597,7 @@ function buildCastSelector(grid, kind, category, characters) {
   entries.forEach(({c},i)=>{
     const b=document.createElement("button"), label=document.createElement("b"), file=document.createElement("i");
     b.type="button";b.className="cs-card";label.textContent=c.name || "CHARACTER";file.textContent=number(i);
-    b.append(visual(c,true),file,label);b.onclick=()=>choose(i);rail.append(b);
+    b.append(visual(c,true),file,label);const cardImg=b.querySelector("img"), cardXf=xformOf(c.cardCrop);if(cardImg&&cardXf)cardImg.style.transform=cardXf;b.onclick=()=>choose(i);rail.append(b);
   });
   const stage=part("stage");
   const nav=document.createElement("div");
