@@ -6179,7 +6179,7 @@ function showIdolWorld(root,world,entries){
     <div class="idol-main">
       <section class="idol-section" data-area="世界観紹介"><small class="idol-kicker">CONCEPT</small><h3>アイドル創作</h3><p>ステージに立つアイドルたちのプロフィールと作品を集めた、オリジナルキャラクターのアーカイブ。</p></section>
       <section class="idol-section" data-area="楽曲"><div class="idol-turntable"><div class="idol-sleeve" aria-hidden="true">Gravity Flow</div><div><small class="idol-kicker">THEME MUSIC</small><h3>楽曲</h3><audio controls preload="metadata" aria-label="Gravity Flow を再生"></audio><ol class="idol-song-list" aria-label="曲一覧"></ol></div></div></section>
-      <section class="idol-section" data-area="参加者"><small class="idol-kicker">LINE-UP</small><h3>参加者</h3><div class="idol-cast"></div></section></div>`;
+      <section class="idol-section" data-area="メンバー"><small class="idol-kicker">LINE-UP</small><h3>メンバー</h3><div class="idol-cast"></div></section></div>`;
   const sections=Array.from(site.querySelectorAll("[data-area]"));
   function jump(section){
     section.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"});
@@ -6191,8 +6191,8 @@ function showIdolWorld(root,world,entries){
   }
   const members=worldMembers(world,entries),cast=site.querySelector(".idol-cast");
   if(members.length)cast.append(...members.map(archiveCard));
-  else cast.after(archiveNode("p","","参加者はまだ登録されていません。"));
-  const jumpButton=archiveNode("button","idol-jump","参加者を見る　↓");jumpButton.type="button";jumpButton.onclick=()=>jump(sections.at(-1));site.append(jumpButton);
+  else cast.after(archiveNode("p","","メンバーはまだ登録されていません。"));
+  const jumpButton=archiveNode("button","idol-jump","メンバーを見る　↓");jumpButton.type="button";jumpButton.onclick=()=>jump(sections.at(-1));site.append(jumpButton);
   const songs=(window.IDOL_SONGS||[]);
   const audio=site.querySelector("audio"), sleeve=site.querySelector(".idol-sleeve"), list=site.querySelector(".idol-song-list");
   audio.src=songs[0].src;
