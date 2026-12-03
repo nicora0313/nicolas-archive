@@ -2450,6 +2450,12 @@ section[data-page="character"]{--stage-h:clamp(600px,calc(100dvh - 150px),800px)
   .cs-rail .cs-card{transform-origin:top right;width:calc(59% + var(--slot,0)*10%);aspect-ratio:2;max-height:calc(12cqh + var(--slot,0)*3cqh);transition:filter .45s}
   .cs-rail .cs-card[aria-pressed=true]{width:100%;aspect-ratio:1.72;max-height:26cqh}
   .cs-rail .cs-card b{font-size:clamp(15px,1.15vw,20px)}
+  /*cs-pc-breathing*/
+  body[data-current-page="characters"]:has(#characterGrid:not([hidden])) #archiveNav{margin-bottom:12px}
+  body[data-current-page="characters"]:has(#characterGrid:not([hidden])) .character-group-tabs{margin-bottom:36px}
+  body[data-current-page="characters"]:has(#characterGrid:not([hidden])) .character-category-tabs{margin-bottom:48px}
+  #characterGrid .cs-copy{padding-top:40px;padding-bottom:44px}
+  #characterGrid .cs-art img{inset:4% 0 0;height:94%}
 }
 </style>
 <style>
