@@ -2351,7 +2351,8 @@ section[data-page="character"]{--stage-h:clamp(600px,calc(100dvh - 150px),800px)
 .cs-card[aria-pressed=true]{outline:3px solid #dfff35;background:#cd1933}
 .cs-card[aria-pressed=true] img,.cs-card:hover img{filter:none}
 .cs-card:focus-visible,.cs-profile:focus-visible{outline:3px solid #35bfff}
-@media(max-width:760px){.cs-stage{grid-template-columns:53% 47%;grid-template-rows:minmax(310px,auto) auto;min-height:0;background:linear-gradient(113deg,transparent 0 48%,#f4f3ed 48% 60%,#e7182e 60% 83%,#f4f3ed 83%),#111115}.cs-copy{padding:22px 2px 24px 14px}.cs-title{font-size:clamp(28px,7.5vw,54px)}.cs-name{font-size:17px}.cs-rail{grid-column:1/-1;align-self:stretch;flex-direction:row;padding:10px 12px;background:#eeede8}.cs-card{width:122px;height:72px}.cs-id{font-size:9px}.cs-bio{margin:12px 0}.cs-file{font-size:9px}#characterCategoryTabs button{flex:1;padding:5px 3px;font-size:10px}}
+@media(max-width:760px){
+  body[data-current-page="characters"]:has(#characterGrid:not([hidden])){padding-bottom:12svh}/*cs-scroll-pad*/.cs-stage{grid-template-columns:53% 47%;grid-template-rows:minmax(310px,auto) auto;min-height:0;background:linear-gradient(113deg,transparent 0 48%,#f4f3ed 48% 60%,#e7182e 60% 83%,#f4f3ed 83%),#111115}.cs-copy{padding:22px 2px 24px 14px}.cs-title{font-size:clamp(28px,7.5vw,54px)}.cs-name{font-size:17px}.cs-rail{grid-column:1/-1;align-self:stretch;flex-direction:row;padding:10px 12px;background:#eeede8}.cs-card{width:122px;height:72px}.cs-id{font-size:9px}.cs-bio{margin:12px 0}.cs-file{font-size:9px}#characterCategoryTabs button{flex:1;padding:5px 3px;font-size:10px}}
 
 </style>
 <style>
@@ -2428,7 +2429,7 @@ section[data-page="character"]{--stage-h:clamp(600px,calc(100dvh - 150px),800px)
 }
 </style><style>@media(min-width:760.01px){
   body[data-current-page="characters"]:has(#characterGrid:not([hidden])){
-    display:flex;flex-direction:column;min-height:100dvh;
+    display:flex;flex-direction:column;min-height:100dvh;padding-bottom:12svh;box-sizing:content-box;
   }
   body[data-current-page="characters"]:has(#characterGrid:not([hidden])) > :is(.topbar,.archive-nav){flex:none}
   body[data-current-page="characters"]:has(#characterGrid:not([hidden])) > main,
