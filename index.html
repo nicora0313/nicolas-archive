@@ -2336,6 +2336,11 @@ section[data-page="character"]{--stage-h:clamp(600px,calc(100dvh - 150px),800px)
 .cs-title span{display:block;color:transparent;-webkit-text-stroke:1px white;font-size:.74em;letter-spacing:-.03em}
 .cs-name{font-weight:900;font-size:clamp(18px,2vw,32px)}
 .cs-bio{font-size:clamp(13px,1.1vw,17px);line-height:1.7;margin:18px 0;border-left:3px solid #ee2439;padding-left:10px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.cs-voice{margin:16px 0 0}
+.cs-voice h4{font-size:.68rem;letter-spacing:.24em;color:var(--ink,#db1932);font-weight:800;margin:0 0 7px}
+.cs-voice h4::before{content:"";display:inline-block;border-left:8px solid var(--ink,#db1932);border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:7px;vertical-align:-1px}
+.cs-voice-text{font-size:clamp(14px,1.15vw,18px);font-weight:700;line-height:1.6;margin:0}
+#characterGrid .cs-bio{display:block;-webkit-line-clamp:none;max-height:9.6em;overflow-y:auto;padding-right:8px;scrollbar-width:thin}
 .cs-profile{display:inline-flex;align-items:center;gap:12px;background:#f6f5ee;color:#15151a!important;text-decoration:none;padding:8px 12px;font-size:14px;font-weight:800}
 .cs-profile b{background:#15151a;color:#dcff38;padding:1px 5px}
 .cs-art{position:relative;min-width:0;align-self:stretch;display:grid;place-items:center}
@@ -4525,7 +4530,7 @@ function buildCastSelector(grid, kind, category, characters) {
   if(!entries.length){grid.textContent = "該当するキャラクターはいません";return;}
   grid.innerHTML = `<section class="cs-stage" aria-label="キャラクター選択">
     <div class="cs-copy" aria-live="polite"><div class="cs-file"></div><h2 class="cs-title"></h2>
-    <div class="cs-name"></div><p class="cs-bio"></p><button type="button" class="cs-profile">プロフィールを見る <b aria-hidden="true">↗</b></button></div>
+    <div class="cs-name"></div><div class="cs-voice" hidden><h4>VOICE LINE</h4><p class="cs-voice-text"></p></div><p class="cs-bio"></p><button type="button" class="cs-profile">プロフィールを見る <b aria-hidden="true">↗</b></button></div>
     <div class="cs-art"><span class="cs-id"></span></div><div class="cs-rail" role="group" aria-label="キャラクター一覧"></div></section>`;
   const part = name=>grid.querySelector(".cs-"+name);
   const number = n=>String(n+1).padStart(3,"0");
@@ -4559,7 +4564,7 @@ const xformOf = t=>{ if(!t) return ""; const sc=parseFloat(t.scale), x=parseFloa
     const {c,index}=entries[pos], words=String(c.listSub || c.name || "CHARACTER").trim().split(/\s+/);
     const tail=document.createElement("span");tail.textContent=words.slice(1).join(" ");
     part("title").replaceChildren(words[0],tail);part("name").textContent=c.name || "";
-    part("bio").textContent=c.text || c.sub || "";part("bio").hidden=!part("bio").textContent;
+    part("bio").textContent=c.text || c.sub || "";part("bio").hidden=!part("bio").textContent;const vv=String(c.voiceLine||"").trim().replace(/^『+/,"").replace(/』+$/,"");part("voice").hidden=!vv;part("voice-text").textContent=vv?"『"+vv+"』":"";
     part("file").textContent="CHARACTER FILE "+number(pos)+" / "+number(entries.length-1);
     badge.textContent="FILE "+number(pos);art.replaceChildren(visual(c,false),badge);
 const artImg=art.querySelector("img"), artXf=displayOf(c);
@@ -4583,7 +4588,7 @@ if(artImg&&artXf)artImg.style.transform=artXf;
       enter(art.firstElementChild,{opacity:0,translate:desktop?"32px 10px":"9px 4px",scale:".97"},desktop?720:480);
       enter(part("title"),{opacity:0,translate:"0 12px"},530,55);
       enter(part("name"),{opacity:0,translate:"0 8px"},470,95);
-      enter(part("bio"),{opacity:0,translate:"0 7px"},460,140);
+      if(!part("voice").hidden)enter(part("voice"),{opacity:0,translate:"0 7px"},460,110);enter(part("bio"),{opacity:0,translate:"0 7px"},460,140);
       if(desktop){
         for(const card of cards)card.getAnimations().forEach(animation=>animation.cancel());
         for(const card of cards){
